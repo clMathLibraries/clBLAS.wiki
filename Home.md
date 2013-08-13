@@ -14,11 +14,11 @@ This repository follows the [git flow](http://nvie.com/posts/a-successful-git-br
 * [Library Internal Design](wiki/Design)
 
 ### Contributing code
-* [Contributing guidelines for pull requests]( https://github.com/kknox/clBLAS/blob/develop/CONTRIBUTING.md )
+* [Contributing guidelines for pull requests]( https://github.com/clMathLibraries/clBLAS/blob/develop/CONTRIBUTING.md )
 * [clMATH Coding Style Guidelines](wiki/CodingGuidelines)
 
 ## Cloning clBLAS source from GitHub
-There are a variety of git clients for both the Windows® and Linux® platforms. For those familiar with git, the quick instructions is to issue a `git clone <https://github.com/kknox/clBLAS>` command with a preferred git client. For those not familiar with git, first install a git client on the host OS in order to 'clone' the BLAS code onto the computer. For Linux ®, if git is not included in your distribution (type git –version at the commandline to verify), then most likely the native OS's package manager system can be used to easily install the git package.  The package is usually called 'git' or 'git-core'. 
+There are a variety of git clients for both the Windows® and Linux® platforms. For those familiar with git, the quick instructions is to issue a `git clone <https://github.com/clMathLibraries/clBLAS>` command with a preferred git client. For those not familiar with git, first install a git client on the host OS in order to 'clone' the BLAS code onto the computer. For Linux ®, if git is not included in your distribution (type git –version at the commandline to verify), then most likely the native OS's package manager system can be used to easily install the git package.  The package is usually called 'git' or 'git-core'. 
 
 On Windows®, a variety of distributions exist, but typically requires a manually install from a package downloaded from the web. A highly recommended distribution is [GitHub for Windows](http://windows.github.com/). It will help to create a GitHub account if one does not already exist, and simplifies the login process by eliminating the need to enter credential information every time the github server is contacted. It also provides a posh-git prompt, which is a powershell environment for git which allows for advanced functionality.  Another acceptable distribution is the mingw compiled version of git available from [git-scm](http://git-scm.com/downloads), which is a bare-bones version of git without the benefit of a GUI, akin to the experience on linux.
 
