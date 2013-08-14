@@ -4,7 +4,7 @@ The clBLAS client program is found in the `./src/client` subdirectory. This prog
 
 The block below shows the help message given by the client program listing all the command line options. These options can be used to input various parameters and control the type of BLAS operation.
 ```Batchfile
-F:\code\GitHub\kknox\bin\clBLAS\develop\vs10x64\package\bin64> .\clAmdBlas_client.exe --help
+F:\code\GitHub\kknox\bin\clBLAS\develop\vs10x64\package\bin64> .\client.exe --help
 clBLAS client command line options:
   -h [ --help ]                 produces this help message
   -g [ --gpu ]                  Force instantiation of an OpenCL GPU device
@@ -50,7 +50,7 @@ clBLAS client command line options:
 Examples are shown below; first example is invoking a single precision GEMM routine. All values are at their defaults.
 
 ```Batchfile
-F:\code\GitHub\kknox\bin\clBLAS\develop\vs10x64\package\bin64> .\clAmdBlas_client.exe
+F:\code\GitHub\kknox\bin\clBLAS\develop\vs10x64\package\bin64> .\client.exe
         StatisticalTimer:: Pruning 0 samples from clfunc
         StatisticalTimer:: Pruning 0 samples from clGemm
 BLAS kernel execution time < ns >: 241963
@@ -59,7 +59,7 @@ BLAS kernel execution Gflops < 2.0*M*N*K/time >: 17.3345
 
 Next example shows a 2048x2048 double precision TRSM routine with A as an upper-triangular non-unit diagonal matrix reporting the average time of 20 runs with outliers pruned.
 ```Batchfile
-F:\code\GitHub\kknox\bin\clBLAS\develop\vs10x64\package\bin64> .\clAmdBlas_client.exe -m 2048 -n 2048 -f trsm --uplo 1 --diag 1 -r d -p 20
+F:\code\GitHub\kknox\bin\clBLAS\develop\vs10x64\package\bin64> .\client.exe -m 2048 -n 2048 -f trsm --uplo 1 --diag 1 -r d -p 20
         StatisticalTimer:: Pruning 0 samples from clfunc
         StatisticalTimer:: Pruning 0 samples from clTrsm
 BLAS kernel execution time < ns >: 5.03849e+007
@@ -72,11 +72,11 @@ While it is convenient to be able to time a particular function with a given set
 
 The are two primary python scripts that are user interact able
 
-### clAmdBlas.measurePerformance.py
-This script is responsible for measuring, gathering performance data and recording it in a log file.  This script calls the clAmdBlas_client program in a loop, modifying program parameters in an organized fashion and scrapes stdOut for performance information.  It provides a sophisticated interface that simplifies specifying test ranges and strides.  It provides for extensive help information with the --help parameter
+### measurePerformance.py
+This script is responsible for measuring, gathering performance data and recording it in a log file.  This script calls the client program in a loop, modifying program parameters in an organized fashion and scrapes stdOut for performance information.  It provides a sophisticated interface that simplifies specifying test ranges and strides.  It provides for extensive help information with the --help parameter
 ```Batchfile
-F:\code\GitHub\kknox\bin\clBLAS\develop\vs10x64\package\bin64> python .\clAmdBlas.measurePerformance.py --help
-usage: clAmdBlas.measurePerformance.py [-h] [--device DEVICE] [-m SIZEM]
+F:\code\GitHub\kknox\bin\clBLAS\develop\vs10x64\package\bin64> python .\measurePerformance.py --help
+usage: measurePerformance.py [-h] [--device DEVICE] [-m SIZEM]
                                        [-n SIZEN] [-k SIZEK] [-s SQUARE]
                                        [--problemsize PROBLEMSIZE] [--lda LDA]
                                        [--ldb LDB] [--ldc LDC] [--offa OFFA]
@@ -205,12 +205,12 @@ optional arguments:
   --tablefile TABLEOUTPUTFILENAME
                         save the results to a plaintext table with the file
                         name indicated. this can be used with
-                        clAmdBlas.plotPerformance.py to generate graphs of the
+                        plotPerformance.py to generate graphs of the
                         data (default: table prints to screen)
   --createini CREATEINIFILENAME
                         create an .ini file with the given name that saves the
                         other parameters given at the command line, then quit.
-                        e.g., 'clAmdBlas.measurePerformance.py -m 10 -n 100 -k
+                        e.g., 'measurePerformance.py -m 10 -n 100 -k
                         1000-1010 -f sgemm --createini my_favorite_setup.ini'
                         will create an .ini file that will save the
                         configuration for an sgemm of the indicated sizes.
@@ -221,14 +221,14 @@ optional arguments:
 
 An example of using this script to gather data is illustrated below; run gemm (the default) for single precision (default) square shapes for all power-of-2 sizes between 64 to 1024
 ```Batchfile
-F:\code\GitHub\kknox\bin\clBLAS\develop\vs10x64\package\bin64> python .\clAmdBlas.measurePerformance.py -s 64-1024:x2
+F:\code\GitHub\kknox\bin\clBLAS\develop\vs10x64\package\bin64> python .\measurePerformance.py -s 64-1024:x2
 A subdirectory or file perfLog already exists.
 =========================MEASURE PERFORMANCE START===========================
 Process id of Measure Performance:4988
 Executing measure performance for label: None
 Total combinations = 5
 preparing command: 1
-Executing Command: ['clAmdBlas_client.exe', '--gpu', '-m', '64', '-n', '64', '-k', '64', '--lda', '0', '--ldb', '0'
+Executing Command: ['client.exe', '--gpu', '-m', '64', '-n', '64', '-k', '64', '--lda', '0', '--ldb', '0'
 , '--ldc', '0', '--offA', '0', '--offBX', '0', '--offCY', '0', '--alpha', '1.0', '--beta', '1.0', '--order', '0', '
 --transposeA', '0', '--transposeB', '0', '--side', '0', '--uplo', '0', '--diag', '0', '--function', 'gemm', '--prec
 ision', 's', '-p', '10']
@@ -243,7 +243,7 @@ stderr:
 Execution Successfull---------------
 
 preparing command: 2
-Executing Command: ['clAmdBlas_client.exe', '--gpu', '-m', '128', '-n', '128', '-k', '128', '--lda', '0', '--ldb',
+Executing Command: ['client.exe', '--gpu', '-m', '128', '-n', '128', '-k', '128', '--lda', '0', '--ldb',
 '0', '--ldc', '0', '--offA', '0', '--offBX', '0', '--offCY', '0', '--alpha', '1.0', '--beta', '1.0', '--order', '0'
 , '--transposeA', '0', '--transposeB', '0', '--side', '0', '--uplo', '0', '--diag', '0', '--function', 'gemm', '--p
 recision', 's', '-p', '10']
@@ -263,20 +263,20 @@ This generates a log file in the current directory that contains the details of 
 ```Batchfile
 F:\code\GitHub\kknox\bin\clBLAS\develop\vs10x64\package\bin64> cat .\results2013-07-19T10.27.42.487000.txt
 m,n,k,lda,ldb,ldc,offa,offb,offc,alpha,beta,order,transa,transb,side,uplo,diag,function,device,library,label,GFLOPS
-64,64,64,0,0,0,0,0,0,1.0,1.0,row,none,none,left,upper,unit,sgemm,gpu,clamdblas,None,3.11932
-128,128,128,0,0,0,0,0,0,1.0,1.0,row,none,none,left,upper,unit,sgemm,gpu,clamdblas,None,17.354
-256,256,256,0,0,0,0,0,0,1.0,1.0,row,none,none,left,upper,unit,sgemm,gpu,clamdblas,None,82.6617
-512,512,512,0,0,0,0,0,0,1.0,1.0,row,none,none,left,upper,unit,sgemm,gpu,clamdblas,None,327.464
-1024,1024,1024,0,0,0,0,0,0,1.0,1.0,row,none,none,left,upper,unit,sgemm,gpu,clamdblas,None,867.143
+64,64,64,0,0,0,0,0,0,1.0,1.0,row,none,none,left,upper,unit,sgemm,gpu,clblas,None,3.11932
+128,128,128,0,0,0,0,0,0,1.0,1.0,row,none,none,left,upper,unit,sgemm,gpu,clblas,None,17.354
+256,256,256,0,0,0,0,0,0,1.0,1.0,row,none,none,left,upper,unit,sgemm,gpu,clblas,None,82.6617
+512,512,512,0,0,0,0,0,0,1.0,1.0,row,none,none,left,upper,unit,sgemm,gpu,clblas,None,327.464
+1024,1024,1024,0,0,0,0,0,0,1.0,1.0,row,none,none,left,upper,unit,sgemm,gpu,clblas,None,867.143
 ```
-This log file is then fed into the clAmdBlas.plotPerformance.py script, which consumes the records and plots the results in a graph.
+This log file is then fed into the plotPerformance.py script, which consumes the records and plots the results in a graph.
 
-### clAmdBlas.plotPerformance.py
-While the logfile generated from clAmdBlas.measurePerformance is sufficient for gathering performance data, it is nice to be able to generate plots with the data to be able to easily compare and contrast different sets of data.  This is the purpose of clAmdBlas.plotPerformance.py; this python script uses the python [matplotlib](http://matplotlib.org/) ( freely available ) library to either open a window into an interactive graph, or create an image file straight to disk.  It provides for extensive help information with the --help parameter
+### plotPerformance.py
+While the logfile generated from measurePerformance is sufficient for gathering performance data, it is nice to be able to generate plots with the data to be able to easily compare and contrast different sets of data.  This is the purpose of plotPerformance.py; this python script uses the python [matplotlib](http://matplotlib.org/) ( freely available ) library to either open a window into an interactive graph, or create an image file straight to disk.  It provides for extensive help information with the --help parameter
 
 ```Batchfile
-F:\code\GitHub\kknox\bin\clBLAS\develop\vs10x64\package\bin64> python .\clAmdBlas.plotPerformance.py --help
-usage: clAmdBlas.plotPerformance.py [-h] -d DATAFILE -x {sizem,sizen,sizek}
+F:\code\GitHub\kknox\bin\clBLAS\develop\vs10x64\package\bin64> python .\plotPerformance.py --help
+usage: plotPerformance.py [-h] -d DATAFILE -x {sizem,sizen,sizek}
                                     [-y {gflops}]
                                     [--plot {lda,ldb,ldc,sizek,device,label,order,transa,transb,function,library}]
                                     [--title GRAPHTITLE]
@@ -285,14 +285,14 @@ usage: clAmdBlas.plotPerformance.py [-h] -d DATAFILE -x {sizem,sizen,sizek}
                                     [--y_axis_label YAXISLABEL]
                                     [--outputfile OUTPUTFILENAME]
 
-Plot performance of the clAmdBlas library. clAmdBlas.plotPerformance.py reads
-in data tables from clAmdBlas. measurePerformance.py and plots their values
+Plot performance of the clBLAS library. plotPerformance.py reads
+in data tables from  measurePerformance.py and plots their values
 
 optional arguments:
   -h, --help            show this help message and exit
   -d DATAFILE, --datafile DATAFILE
                         indicate a file to use as input. must be in the format
-                        output by clAmdBlas.measurePerformance.py. may be used
+                        output by measurePerformance.py. may be used
                         multiple times to indicate multiple input files. e.g.,
                         -d cypressOutput.txt -d caymanOutput.txt
   -x {sizem,sizen,sizek}, --x_axis {sizem,sizen,sizek}
@@ -327,10 +327,10 @@ optional arguments:
                         name of the file to output graphs. Supported formats:
                         emf, eps, pdf, png, ps, raw, rgba, svg, svgz.
 ```
-Once the performance of a particular run has been saved to a log file, you can instruct clAmdBlas.plotPerformance to parse the log file and create a line graph from that data.  Multiple log files can be read, and this creates the ability to compare numbers easily against each other.  
+Once the performance of a particular run has been saved to a log file, you can instruct plotPerformance to parse the log file and create a line graph from that data.  Multiple log files can be read, and this creates the ability to compare numbers easily against each other.  
 The graph below compares the single and double precision performance of a GEMM function
 ```Batchfile
-F:\code\GitHub\kknox\bin\clBLAS\develop\vs10x64\package\bin64> python .\clAmdBlas.plotPerformance.py -x sizem --plot function -d .\results2013-07-19T13.52.41.272000.txt -d .\results2013-07-19T13.53.26.528000.txt --title "Single vs. Double precision GEMM"
+F:\code\GitHub\kknox\bin\clBLAS\develop\vs10x64\package\bin64> python .\plotPerformance.py -x sizem --plot function -d .\results2013-07-19T13.52.41.272000.txt -d .\results2013-07-19T13.53.26.528000.txt --title "Single vs. Double precision GEMM"
 m,n,k,lda,ldb,ldc,offa,offb,offc,alpha,beta,order,transa,transb,side,uplo,diag,function,device,library,label,GFLOPS
 m,n,k,lda,ldb,ldc,offa,offb,offc,alpha,beta,order,transa,transb,side,uplo,diag,function,device,library,label,GFLOPS
 
