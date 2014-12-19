@@ -36,7 +36,7 @@ Googletest is provided in source form, and needs to be compiled by the user.  Af
 ![googletest layout](Build.img/gtest.layout.png)
 
 ### ACML setup
-The testing tools from clBLAS will use ACML as a gold version to compare against.  It is recommended to download the ifort compiled version of ACML, run its installer and pick a suitable location to extract it too.  Once installed, create an environment variable named ACMLROOT that points to the the flavor of ACML that you would like to use, such as c:\code\acml5.3.1\ifort64 or /opt/acml5.3.1/ifort64 on linux.  CMake will then find all of the appropriate ACML dependencies and compile clBLAS.  On Linux, it helps to set the `LD_LIBRARY_PATH` environment variable to /opt/acml5.3.1/ifort64/lib to locate the ACML .so files at runtime.
+The testing tools from clBLAS will use ACML as a gold version to compare against.  It is recommended to download the ifort compiled version of ACML, run its installer and pick a suitable location to extract it too.  Once installed, create an environment variable named ACML_ROOT (note the picture incorrectly says ACMLROOT) that points to the the flavor of ACML that you would like to use, such as c:\code\acml5.3.1\ifort64 or /opt/acml5.3.1/ifort64 on linux.  CMake will then find all of the appropriate ACML dependencies and compile clBLAS.  On Linux, it helps to set the `LD_LIBRARY_PATH` environment variable to /opt/acml5.3.1/ifort64/lib to locate the ACML .so files at runtime.
 
 After all the dependencies have been installed and built, the environment variables should contain at least the minimum set of all the environment variables circled in red below.  CMake works exactly the same way for linux.
 
