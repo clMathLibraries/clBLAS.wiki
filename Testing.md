@@ -246,7 +246,7 @@ Decomposition Options:
 
 In the directory that the tool is launched from, it saves a host application source file with a 
 name defined by the 'cpp' command line argument, and either one (typical) or several files
-with kernels. The file `<BLAS_SRC_ROOT>/src/tools/ktest/naive/naive_blas.cpp` should be
+with kernels. The file `<BLAS_SRC_ROOT>/src/library/tools/ktest/naive/naive_blas.cpp` should be
 copied to the same directory as the files generated above. This file contains a naive blas
 implementation to check accuracy and is referenced by the host application source.
 **BLAS_SRC_ROOT** is the root directory of the library's source code.
