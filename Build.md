@@ -2,10 +2,22 @@
 
 ### CMake Overview
 
-clBLAS does not provide Microsoft Visual Studio project files, makefiles, or any other native build infrastructure for its examples. Instead, the root directory contains a file named CMakeLists.txt. clBLAS uses CMake as a 'master' build system and native build files, such as Visual Studio projects, nmake makefiles, UNIX makefiles, or Mac xcode projects are GENERATED with CMake. CMake is very similar to the autoconf tool 'configure', except it is cross-platform and it integrates many features in addition to building. 
+clBLAS does not provide Microsoft Visual Studio project files, makefiles, or any other native build infrastructure for its examples. Instead, the root directory contains a file named CMakeLists.txt. clBLAS uses CMake as a 'master' build system and native build files, such as Visual Studio projects, nmake makefiles, UNIX makefiles, or Mac xcode projects are GENERATED with CMake. CMake is very similar to the autoconf tool 'configure', except it is cross-platform and it integrates many features in addition to building.
 * **NOTE**: With CMAKE the native OS build files are GENERATED, so changes made to the native build files are overwritten the next time cmake runs.
 
 [CMake](http://www.cmake.org/) is freely available for download on the web.
+
+## Offline Kernel Compilation
+Historically clBLAS does not support offline kernel compilation. In other words, the OpenCL kernels are generated at runtime based on parameters passed into the library. This work flow has provided clBLAS with great flexibility across different platforms, drivers and hardware. However, the overhead of online compilation calling clBuildProgram() has become a bottleneck for many use cases of the library. In this regard, the offline compilation is added as a new feature to clBLAS.
+
+Currently, only a subset of GEMM and TRSM in three trageted devices (Hawaii, Tahiti and Bonaire) supports offline compilation. This offline compilation has been tested on both Windows and Linux systems.
+
+By default, offline compilation is disabled. The offline compilation can be enabled from CMake.
+![cmake offline layout](Build.img/cmake.offline.png)
+
+1. By selecting "OCL_OFFLINE_BUILD_HAWAII_KERNEL", the static kernels shipped with the library will be compiled for Hawaii device during the library compilation. similarly, the static kernels can be compiled for Tahiti and Bonaire.
+2. The users are allowed to choose more than one devices for offline compilation. Note this might result in "running out of heap memory" with certain driver. Offline compiling the kernels for 1 target device at a time is recommended.
+3. User may supply path to OpenCL compiler by "OCL_COMPILER_DIR". If "OCL_COMPILER_DIR" is not specified, the default compiler in the system will be used.
 
 ## clBLAS's build dependencies
 
@@ -56,7 +68,7 @@ As you can see from the filesystem layout, the binary files are built outside of
 
 ![Filesystem build](Build.img/explorer.tree.clblas.png)
 
-Then, click on the Configure button. This will ask you for your choice of generator. In this example, 'Visual Studio 10 Win64' generator is selected, which generates a build tree for 64bit AMD64 executables. 
+Then, click on the Configure button. This will ask you for your choice of generator. In this example, 'Visual Studio 10 Win64' generator is selected, which generates a build tree for 64bit AMD64 executables.
 
 ![CMake generators](Build.img/cmake.config.compiler.png)
 
