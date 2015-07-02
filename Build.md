@@ -84,4 +84,4 @@ After a successful configuration pass, the directory specified initially in the 
 
 ### Supported compilers
 
-clBLAS currently compiles with Visual Studio 2010 on Windows and has not been ported to the 2012 compilers yet.  For Linux, clBLAS should be compilable with any 4.6 or newer GCC compiler.
+clBLAS currently compiles with Visual Studio 2012, 2013 on Windows.  For Linux, clBLAS can be compilable with at least 4.6 and 4.8 (others may also work, but we haven't tested them and cannot guarantee).
