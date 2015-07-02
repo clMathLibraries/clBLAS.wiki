@@ -66,11 +66,30 @@ BLAS kernel execution time < ns >: 5.03849e+007
 BLAS kernel execution Gflops < M*(M+1)*N/time >: 170.569
 ```
 
+## Python Dependencies
+
+Python version 2.7.x is supported.
+
+To use these scripts, you will need to download and install the 32-BIT VERSION of:
+- Python 2.7 x86 (32-bit) - http://www.python.org/download/releases/2.7.1
+
+ you will also need the 32-BIT VERSIONS of the following packages as not all the packages are available in 64bit at the time of this writing
+ The ActiveState python distribution is recommended for windows
+ (make sure to get the python 2.7-compatible packages):
+
+- NumPy 1.5.1 (32-bit, 64-bit unofficial, supports Python 2.4 - 2.7 and 3.1 - 3.2.) - http://sourceforge.net/projects/numpy/files/NumPy/
+
+- matplotlib 1.0.1 (32-bit & 64-bit, supports Python 2.4 - 2.7) - http://sourceforge.net/projects/matplotlib/files/matplotlib/
+
+ For ActiveState Python, all that one should need to type is 'pypm install matplotlib'
+
+
 ## Python performance scripts
 
 While it is convenient to be able to time a particular function with a given set of parameters, it is even better to be able to generate a plot of performance over a range of parameters.  clBLAS can generate performance plots with the help of Python scripts.  The python scripts are located at `./src/scripts/perf`, but when the **INSTALL** target is built from the build environment the scripts are copied into the `./bin/clBLAS/develop/vs10x64/package` directory along with the rest of the built binaries.
 
-The are two primary python scripts that are user interact able
+
+The are two primary python scripts that are user interactable.
 
 ### measurePerformance.py
 This script is responsible for measuring, gathering performance data and recording it in a log file.  This script calls the client program in a loop, modifying program parameters in an organized fashion and scrapes stdOut for performance information.  It provides a sophisticated interface that simplifies specifying test ranges and strides.  It provides for extensive help information with the --help parameter
