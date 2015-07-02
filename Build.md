@@ -1,5 +1,9 @@
 ## Using CMake build infrastructure
 
+### Operating System
+
+clBLAS is supported for Linux and Windows. MacOS is not officially supported.
+
 ### CMake Overview
 
 clBLAS does not provide Microsoft Visual Studio project files, makefiles, or any other native build infrastructure for its examples. Instead, the root directory contains a file named CMakeLists.txt. clBLAS uses CMake as a 'master' build system and native build files, such as Visual Studio projects, nmake makefiles, UNIX makefiles, or Mac xcode projects are GENERATED with CMake. CMake is very similar to the autoconf tool 'configure', except it is cross-platform and it integrates many features in addition to building.
