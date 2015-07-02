@@ -5,7 +5,7 @@
 clBLAS does not provide Microsoft Visual Studio project files, makefiles, or any other native build infrastructure for its examples. Instead, the root directory contains a file named CMakeLists.txt. clBLAS uses CMake as a 'master' build system and native build files, such as Visual Studio projects, nmake makefiles, UNIX makefiles, or Mac xcode projects are GENERATED with CMake. CMake is very similar to the autoconf tool 'configure', except it is cross-platform and it integrates many features in addition to building.
 * **NOTE**: With CMAKE the native OS build files are GENERATED, so changes made to the native build files are overwritten the next time cmake runs.
 
-[CMake](http://www.cmake.org/) is freely available for download on the web.
+[CMake](http://www.cmake.org/) is freely available for download on the web; minimum required version is 2.8.
 
 ## Offline Kernel Compilation
 Historically clBLAS does not support offline kernel compilation. In other words, the OpenCL kernels are generated at runtime based on parameters passed into the library. This work flow has provided clBLAS with great flexibility across different platforms, drivers and hardware. However, the overhead of online compilation calling clBuildProgram() has become a bottleneck for many use cases of the library. In this regard, the offline compilation is added as a new feature to clBLAS.
