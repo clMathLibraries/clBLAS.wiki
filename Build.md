@@ -31,7 +31,7 @@ The clBLAS library itself contains only one build dependency, but the included t
 Installing the AMD APP SDK will install all the header and binary files in appropriate locations and will even define the AMDAPPSDKROOT environment variable for you.  This should be all that is needed for CMake to find it's OpenCL dependencies.  This is true across Windows/Linux. AMD APP SDK version 3.0 is recommended (2.9.1 also works).
 
 ### Boost setup
-Boost is provided in source form, and needs to be compiled by the user.  After extracting into the desired location, the bootstrap script is run to compile the build engine, and then the program_options module should be compiled.  The following steps provide an example of compiling boost and setting up an appropriate environment variable for CMake to subsequently be able to find Boost during its configure step.
+Boost is provided in source form, and needs to be compiled by the user.  After extracting into the desired location, the bootstrap script is run to compile the build engine, and then the program_options module should be compiled.  The following steps provide an example of compiling boost and setting up an appropriate environment variable for CMake to subsequently be able to find Boost during its configure step. Boost version 1.54 or later recommended.
 
 1. pushd c:\code\boost_1_54_0
 2. bootstrap.bat
