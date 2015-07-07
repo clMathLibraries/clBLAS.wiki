@@ -20,10 +20,12 @@ By default, offline compilation is disabled. The offline compilation can be enab
 ![cmake offline layout](Build.img/cmake.offline.png)
 
 1. To compile the static kernels shipped with the library  for the Hawaii device, select "OCL_OFFLINE_BUILD_HAWAII_KERNEL" during the library compilation. Similarly, to compile the static kernels  for Tahiti and Bonaire, select "OCL_OFFLINE_BUILD_TAHITI_KERNEL" and "OCL_OFFLINE_BUILD_BONAIRE_KERNEL" .
-2. The users are allowed to choose more than one devices for offline compilation. Note this might result in "running out of heap memory" with certain driver. Offline compiling the kernels for 1 target device at a time is recommended.
-3. User may supply path to OpenCL compiler by "OCL_COMPILER_DIR". If "OCL_COMPILER_DIR" is not specified, the default compiler in the system will be used.
+2. You can choose more than one devices for offline compilation. 
+   Note this might result in "running out of heap memory" with certain drivers. Offline compiling the kernels   for one target device at a time is recommended.
+3. You may supply the path to OpenCL compiler by selecting "OCL_COMPILER_DIR". 
+  If "OCL_COMPILER_DIR" is not specified, the default compiler in the system will be used.
 
-## clBLAS's build dependencies
+## Build dependencies
 
 The clBLAS library itself contains only one build dependency, but the included test and benchmark programs require several others.  CMake makes it easy to manage dependencies, but they need to be compiled beforehand and proper environment variables declared to point to them.  The build dependencies include
 * [AMD APP SDK](http://developer.amd.com/tools-and-sdks/heterogeneous-computing/amd-accelerated-parallel-processing-app-sdk/)
@@ -32,7 +34,7 @@ The clBLAS library itself contains only one build dependency, but the included t
 * [ACML]( http://developer.amd.com/tools-and-sdks/cpu-development/amd-core-math-library-acml/ )
 
 ### OpenCL setup
-Installing the AMD APP SDK will install all the header and binary files in appropriate locations and will even define the AMDAPPSDKROOT environment variable for you.  This should be all that is needed for CMake to find it's OpenCL dependencies.  This is true across Windows/Linux. AMD APP SDK version 3.0 is recommended (2.9.1 also works).
+Installing the AMD APP SDK installs all the header and binary files in appropriate locations and also defines the AMDAPPSDKROOT environment variable.  This should be all that is needed for CMake to find its OpenCL dependencies.  This is true across Windows/Linux. AMD APP SDK version 3.0 is recommended (2.9.1 also works).
 
 ### Boost setup
 Boost is provided in source form, and needs to be compiled by the user.  After extracting into the desired location, the bootstrap script is run to compile the build engine, and then the program_options module should be compiled.  The following steps provide an example of compiling boost and setting up an appropriate environment variable for CMake to subsequently be able to find Boost during its configure step. Boost version 1.54 or later recommended.
