@@ -1,6 +1,6 @@
 ## clBLAS accuracy test programs
 
-The primary correctness test tools for clBLAS is based on the [googletest test framework](https://code.google.com/p/googletest/) located in `./src/tests/correctness`.  When the test tools are built, 3 executables are generated based on googletest which are similar in function except for the amount of execution time the tests run.
+The primary correctness test tools for clBLAS are based on the [googletest test framework](https://code.google.com/p/googletest/) located in `./src/tests/correctness`.  When the test tools are built, three executables are generated based on googletest which are similar in function except for the amount of execution time the tests run.
 
 | Test Name | Test Length |
 | :-------: |:-----------:|
@@ -9,9 +9,9 @@ The primary correctness test tools for clBLAS is based on the [googletest test f
 | test-correctness | can run for days |
 
 ### Setting up the tests to run
-The cmake generated build projects define an **INSTALL** target that can be built, which in addition to compiling the sources also goes through the extra work of creating a `./bin/clBLAS/develop/vs10x64/package` subdirectory and copying all built executables and libraries together into the same directory.  This is super convenient for performance measurement and testing, as typically the build tree has the executables and libraries scattered and built in their own build directories.
+The cmake generated build projects define an **INSTALL** target that can be built, which in addition to compiling the sources also creates a `./bin/clBLAS/develop/vs10x64/package` subdirectory and copies all the built executables and libraries together into the same directory.  This greatly eases performance measurement and testing, as typically the executables and libraries scattered are scattered across the build tree and are built in their own build directories.
 
-If the test executables are built using ACML as the reference library (the default), the test-`short|medium|correctness` executables have an external dependency on ACML as the reference library.  Since ACML is not built with CMake, it does not know to copy the `libacml_dll.<PlatExt>` file into the package directory, so this is a manual step that needs to completed to successfully run the tests.  Depending on the version of ACML used, ACML itself may have dependencies on the Fortran runtime files which should also be copied into the `./bin/clBLAS/develop/vs10x64/package` subdirectory alongside `libacml_dll.<PlatExt>`.  
+If the test executables are built using ACML as the reference library (the default), the test-'short|medium|correctness' executables have an external dependency on ACML as the reference library.  As ACML is not built with CMake, it does not know to copy the `libacml_dll.<PlatExt>` file into the package directory, so you must copy it manually to successfully run the tests.  Depending on the version of ACML used, ACML itself may have dependencies on the Fortran runtime files which must also be copied into the `./bin/clBLAS/develop/vs10x64/package` subdirectory alongside `libacml_dll.<PlatExt>`.  
 
 ### Execution examples
 
@@ -59,14 +59,14 @@ Assertion Behavior:
       Do not report exceptions as test failures. Instead, allow them
       to crash the program or throw a pop-up (on Windows).
 
-Except for --gtest_list_tests, you can alternatively set the corresponding
+Except for the --gtest_list_tests, you can alternatively set the corresponding
 environment variable of a flag (all letters in upper-case). For example, to
 disable colored text output, you can either specify --gtest_color=no or set
 the GTEST_COLOR environment variable to no.
 
-For more information, please read the Google Test documentation at
+For more information, see the Google Test documentation at
 http://code.google.com/p/googletest/. If you find a bug in Google Test
-(not one in your own code or tests), please report it to
+(not one in your own code or tests), report it to
 <googletestframework@googlegroups.com>.
 Initialize OpenCL and clAmdBlas...
 ---- Advanced Micro Devices, Inc.
