@@ -1,25 +1,25 @@
 ## Using CMake build infrastructure
 
-### Operating System
+### Operating Systems
 
 clBLAS is supported for Linux and Windows. MacOS is not officially supported.
 
 ### CMake Overview
 
-clBLAS does not provide Microsoft Visual Studio project files, makefiles, or any other native build infrastructure for its examples. Instead, the root directory contains a file named CMakeLists.txt. clBLAS uses CMake as a 'master' build system and native build files, such as Visual Studio projects, nmake makefiles, UNIX makefiles, or Mac xcode projects are GENERATED with CMake. CMake is very similar to the autoconf tool 'configure', except it is cross-platform and it integrates many features in addition to building.
-* **NOTE**: With CMAKE the native OS build files are GENERATED, so changes made to the native build files are overwritten the next time cmake runs.
+clBLAS does not provide Microsoft Visual Studio project files, makefiles, or any other native build infrastructure for its examples. Instead, it includes a file named CMakeLists.txt in the root directory, and  uses CMake as a 'master' build system to GENERATE native build files, such as Visual Studio projects, nmake makefiles, UNIX makefiles, or Mac xcode projects. 
+* **NOTE**: CMake is very similar to the autoconf tool 'configure', except it is cross-platform and it integrates many features in addition to building. With CMake the native OS build files are GENERATED, so changes made to the native build files are overwritten the next time CMake runs.
 
-[CMake](http://www.cmake.org/) is freely available for download on the web; minimum required version is 2.8.
+[CMake](http://www.cmake.org/) is freely available for download on the web; the minimum required version is 2.8.
 
 ## Offline Kernel Compilation
-Historically clBLAS does not support offline kernel compilation. In other words, the OpenCL kernels are generated at runtime based on parameters passed into the library. This work flow has provided clBLAS with great flexibility across different platforms, drivers and hardware. However, the overhead of online compilation calling clBuildProgram() has become a bottleneck for many use cases of the library. In this regard, the offline compilation is added as a new feature to clBLAS.
+Historically, clBLAS has not supported offline kernel compilation: the OpenCL kernels were generated at runtime based on parameters passed into the library. This work flow has provided clBLAS with great flexibility across different platforms, drivers and hardware. However, the overhead of online compilation calling clBuildProgram() has become a bottleneck for many use cases of the library. 
 
-Currently, only a subset of GEMM and TRSM in three trageted devices (Hawaii, Tahiti and Bonaire) supports offline compilation. This offline compilation has been tested on both Windows and Linux systems.
+In this regard, offline compilation is added as a new feature to clBLAS. Currently, only a subset of GEMM and TRSM in three trageted devices (Hawaii, Tahiti and Bonaire) supports offline compilation. Offline compilation has been tested on both Windows and Linux systems.
 
 By default, offline compilation is disabled. The offline compilation can be enabled from CMake.
 ![cmake offline layout](Build.img/cmake.offline.png)
 
-1. By selecting "OCL_OFFLINE_BUILD_HAWAII_KERNEL", the static kernels shipped with the library will be compiled for Hawaii device during the library compilation. similarly, the static kernels can be compiled for Tahiti and Bonaire.
+1. To compile the static kernels shipped with the library  for the Hawaii device, select "OCL_OFFLINE_BUILD_HAWAII_KERNEL" during the library compilation. Similarly, to compile the static kernels  for Tahiti and Bonaire, select "OCL_OFFLINE_BUILD_TAHITI_KERNEL" and "OCL_OFFLINE_BUILD_BONAIRE_KERNEL" .
 2. The users are allowed to choose more than one devices for offline compilation. Note this might result in "running out of heap memory" with certain driver. Offline compiling the kernels for 1 target device at a time is recommended.
 3. User may supply path to OpenCL compiler by "OCL_COMPILER_DIR". If "OCL_COMPILER_DIR" is not specified, the default compiler in the system will be used.
 
