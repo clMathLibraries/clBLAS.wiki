@@ -359,7 +359,7 @@ m,n,k,lda,ldb,ldc,offa,offb,offc,alpha,beta,order,transa,transb,side,uplo,diag,f
 
 True
 ```
-and the graph should look very similar to 
+and the graph should look very similar to
 ![Single vs. Double precision](Perf.img/gemm.single.double.png)
 
 ### To AMD NDA Customers
@@ -367,3 +367,19 @@ and the graph should look very similar to
 For AMD's NDA customers, there are optimized OpenCL compiler flags which are only usable by the NDA driver and therefore only available to NDA customers. The flags/driver combination improves performance of sgemm and dgemm.
 
 For AMD's NDA customers, there is proprietary tool to set the GPU clock stable. This tool is required to achieve optimal and stable performance.
+
+### Selected Performance Graphs
+
+Below are some graphs showing clBLAS 2.6.0 (with offline compilation) performance on s9150 with 14.502 driver as well as cuBLAS 7.0 performance on K40. Note that the GPU clock was set at 900 MHz by the proprietary tool during the test.
+
+SGEMM
+![SGEMM_S9150_K40](Perf.img/sgemm_s9150_k40.png)
+
+DGEMM
+![DGEMM_S9150_K40](Perf.img/dgemm_s9150_k40.png)
+
+ZGEMM
+![ZGEMM_S9150_K40](Perf.img/zgemm_s9150_k40.png)
+
+DTRSM
+![DTRSM_S9150_K40](Perf.img/dtrsm_s9150_k40.png)
