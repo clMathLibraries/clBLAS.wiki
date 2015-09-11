@@ -9,6 +9,8 @@ Within clBLAS, CMake has been programmed to use AutoGemm to produce the kernels 
 
 ## II - Achieving Peak Gemm Performance
 
+Authored by David Tanner.
+
 In order for Gemm to achieve peak floating-point performance on GPUs, an implementation must ensure:
 
 1. global memory bandwidth isn't a bottleneck
@@ -17,8 +19,9 @@ In order for Gemm to achieve peak floating-point performance on GPUs, an impleme
 4. local memory latency isn't a bottleneck
 5. kernel launch overhead is low
 6. highest percentage of GPU cycles are spent on MADD operations
-7. special considerations for "small" matrices
-8. special considerations for "skinny" matrices
+7. special considerations for small MxN matrices
+8. special considerations for small K matrices
+9. special considerations for skinny matrices
 
 For W9100, peak double precision floating-point throughput is 2.62 TFlop/s, while the memory throughput is 320 GB/s. Therefore, in order to achieve peak floating performance, the implementation must do 66 floating-point operations per element loaded.
 
@@ -79,21 +82,22 @@ When MxN is not an exact multiple of a high-performing tile, then two main optio
 The last step in reaching peak performance is to minimize the number of branch instructions (if or loops)
 and memory instructions. AutoGemm therefore pull as many branches as possible outside of the kernel. For example, rather than having an if/else for matrix A getting transposed or not, we write one kernel for the transpose A case and another kernel for the non-transpose A case.
 
-The only remaining
 
+### 7. Special Considerations for Small MxN Matrices
 
-### 7. Special Considerations for "Small" Matrices
-
-Here, a small matrix is one which, if partitioned into GxH (peak-performing) tiles, too few work-groups are produced to fill all the compute units of a GPU to their maximal occupancy. In this case, the isolated gemm system itself is too small to achieve the peak flops of the GPU. In this case, the goal is shifted from achieving peak flops to minimizing execution time.
+A small MxN matrix is one which, if partitioned into GxH (peak-performing) tiles, too few work-groups are produced to fill all the compute units of a GPU to their maximal occupancy. In this case, the isolated gemm system itself is too small to achieve the peak flops of the GPU. In this case, the goal is shifted from achieving peak flops to minimizing execution time.
 
 When a kernel uses a microtile of size PxQ, each thread is responsible for P\*Q elements of the C matrix. The largest a microtile is, the more serialized the matrix calculation is, i.e., each thread is doing more work in serial and fewer threads are required to carry out the gemm. The smaller a microtile is, the more parallelised the matrix calculation is and more threads are required to carry out the gemm.
 
 When the GxH macrotile is too large for the gemm to fill the GPU, there has been too much serialization for the entire GPU to be engaged. Therefore, it becomes advantageous to use shrink the tile size down to the point that the resulting number of work-group fills up the GPU.
 
+### 8. Special Considerations for Small K Matrices
 
-### 8. Special Considerations for Skinny Matrices
+When K is small, the ratio of read/writes from the C matrix can outweigh the few MADDs along the small K. The best which can be done for a small K matrices is to use a relatively large tile size. A large tile will use much resource on a compute unit and occupancy will therefore be low. However, since for a small K global memory bandwidth and not global memory latency is the bottleneck, using a large tile is a net win.
 
-A skinny matrix is one where M is smaller than G or N is smaller than H of a peak-performing tile size, but the other dimension is large enough to fill the GPU. In these scenarios, there is possibility of data reuse being high enough to prevent global memory bandwidth from being the bottleneck.
+### 9. Special Considerations for Skinny Matrices
+
+A skinny matrix is one where M is smaller than the G, or N is smaller than the H of a peak-performing tile size, but the other dimension is large enough to fill the GPU. In these scenarios, there is no possibility of data reuse being high enough to prevent global memory bandwidth from being the bottleneck.
 
 The best which can be done for a skinny matrix is to have the smallest dimension of MxN be the smallest dimension of GxH and have the other dimension of GxH be as large as possible (to at least re-use data well in one of
 the dimensions.
