@@ -12,6 +12,7 @@ clBLAS/
 |   \---perf                   Python performance scripts to generate performance graphs
 +---library
 |   +---blas                   Contains most of the per routine driver code
+|   |   +---AutoGemm           AutoGemm python scripts and UserGemm kernels
 |   |   +---generic            Code common to all routines
 |   |   +---gens               Code related to generating kernels on the fly
 |   |   |   +---clTemplates    Type neutral template files
