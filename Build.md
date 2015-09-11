@@ -11,19 +11,6 @@ clBLAS does not provide Microsoft Visual Studio project files, makefiles, or any
 
 [CMake](http://www.cmake.org/) is freely available for download on the web; the minimum required version is 2.8.
 
-## Offline Kernel Compilation
-Historically, clBLAS has not supported offline kernel compilation: the OpenCL kernels were generated at runtime based on parameters passed into the library. This work flow has provided clBLAS with great flexibility across different platforms, drivers and hardware. However, the overhead of online compilation calling clBuildProgram() has become a bottleneck for many use cases of the library. 
-
-In this regard, offline compilation is added as a new feature to clBLAS. Currently, only a subset of GEMM and TRSM in three trageted devices (Hawaii, Tahiti and Bonaire) supports offline compilation. Offline compilation has been tested on both Windows and Linux systems.
-
-By default, offline compilation is disabled. The offline compilation can be enabled from CMake.
-![cmake offline layout](Build.img/cmake.offline.png)
-
-1. To compile the static kernels shipped with the library  for the Hawaii device, select "OCL_OFFLINE_BUILD_HAWAII_KERNEL" during the library compilation. Similarly, to compile the static kernels  for Tahiti and Bonaire, select "OCL_OFFLINE_BUILD_TAHITI_KERNEL" and "OCL_OFFLINE_BUILD_BONAIRE_KERNEL" .
-2. You can choose more than one device for offline compilation. 
-   With certain drivers, offline-compiling more than one device can cause the "running out of heap memory" exception. Offline-compiling the kernels for one target device at a time is recommended.
-3. If you do not want to use the default compiler in the system, you can supply the path to a different OpenCL compiler by selecting "OCL_COMPILER_DIR". 
-
 ## Build dependencies
 
 The clBLAS library itself contains only one build dependency, but the included test and benchmark programs require several others.  CMake makes it easy to manage dependencies, but they must be compiled beforehand, with the proper environment variables declared to point to them.  The build dependencies include:
@@ -31,6 +18,7 @@ The clBLAS library itself contains only one build dependency, but the included t
 * [Boost]( http://www.boost.org/ )
 * [GoogleTest]( https://code.google.com/p/googletest/ )
 * [ACML]( http://developer.amd.com/tools-and-sdks/cpu-development/amd-core-math-library-acml/ )
+* [Python]( https://www.python.org/ )
 
 ### OpenCL setup
 Installing the AMD APP SDK installs all the header and binary files in the appropriate locations and also defines the AMDAPPSDKROOT environment variable. CMake requires only this information to find the OpenCL dependencies--on Windows or Linux. AMD APP SDK version 3.0 is recommended; version 2.9.1 also works.
@@ -66,9 +54,9 @@ Note: After all the dependencies have been installed and built, the environment 
 
 With all of the pre-requisite dependencies downloaded, compiled and set up, CMake automates the creation of build environments in a cross-platform manner, generating native build files for a respective platform. When launched, it inspects the host computer and searches for all the tools, SDKs, libraries, and code necessary to build the project.
 
-CMake ships with several interfaces to help a developer generate native build files. For X/Windows-based systems, CMake has a GUI interface called CMake-gui that incorporates the traditional point-and-click conventions for buttons, list boxes, and search boxes (On linux, cmake-gui is typically installed in a seperate package from cmake; search for cmake-gui using the package managers search mechanism). For CLI-based functionality (including CMD from Windows), CMake has a native command-line executable (the GUI is just a wrapper around the command line). The command line executable is useful for scripting purposes, such as might be used with automated and continuous build systems.
+CMake ships with several interfaces to help a developer generate native build files. For X/Windows-based systems, CMake has a GUI interface called CMake-gui that incorporates the traditional point-and-click conventions for buttons, list boxes, and search boxes (On linux, cmake-gui is typically installed in a separate package from cmake; search for cmake-gui using the package managers search mechanism). For CLI-based functionality (including CMD from Windows), CMake has a native command-line executable (the GUI is just a wrapper around the command line). The command line executable is useful for scripting purposes, such as might be used with automated and continuous build systems.
 
-The clBLAS source directory contains the initial CMake files necesasary for configuring clBLAS. In the CMake Window, enter the source code and binary URIs as given in the image below, and select Configure. You can also use the 'Browse Source ...' and "Browse Build..." buttons to navigate to the source root and binary folder. It is recommended to create subdirectories for both the branch being built and the compiler being used.
+The clBLAS source directory contains the initial CMake files necessary for configuring clBLAS. In the CMake Window, enter the source code and binary URIs as given in the image below, and select Configure. You can also use the 'Browse Source ...' and "Browse Build..." buttons to navigate to the source root and binary folder. It is recommended to create subdirectories for both the branch being built and the compiler being used.
 
 ![clBLAS initialbuild](Build.img/cmake.config.initial.png)
 
