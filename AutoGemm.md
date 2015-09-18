@@ -17,7 +17,7 @@ In order for Gemm to achieve peak floating-point performance on GPUs, an impleme
 2. global memory latency isn't a bottleneck
 3. local memory bandwidth isn't a bottleneck
 4. local memory latency isn't a bottleneck
-5. kernel launch overhead is low
+5. kernel throughput is high
 6. highest percentage of GPU cycles are spent on MADD operations
 7. special considerations for small MxN matrices
 8. special considerations for small K matrices
@@ -68,14 +68,17 @@ So, our implementation does 2GH flops / G+H loads. 2GH/(G+H) > 4 is less restric
 GPUs hide the latency of accessing local memory by having a high occupancy of work-groups on each compute unit. The occupancy of AutoGemm's kernels are limited by register usage (from the size of the microtile).
 Currently, it is believed the peak performance of AutoGemm kernels are limited by not having a high-enough occupancy to hide the latency of local memory.
 
-### 5. Kernel Launch Overhead is Low
-
-Enqueueing a kernel has a pretty high overhead (in terms of time). It is therefore advantageous to enqueue as few kernels as possible: one.
+### 5. Kernel Throughput is High
 
 A Gemm can be calculated by one kernel using a GxH macro tile if M is a multiple of G, and N is a multiple of H; this is ideal ( assuming GxH is a high-performing tile).
 
-When MxN is not an exact multiple of a high-performing tile, then two main options exist. First, put branches in the kernel, so that each work group can compute less than a full tile size; this option will slow performance as discussed in (vi). Second, enqueue one kernel to handle as much of MxN that is a multiple of GxH, then enqueue 1-3 additional kernels to handle the extra rows and column which were not a multiple of GxH. AutoGemm is architected to use the second option. 
+When MxN is not an exact multiple of a high-performing tile, then two main options exist. First, put branches in the kernel, so that each work group can compute less than a full tile size; this option will slow performance as discussed in (vi). Second, enqueue one kernel to handle as much of MxN that is a multiple of GxH, then enqueue 1-3 additional kernels to handle the extra rows and column which were not a multiple of GxH. AutoGemm is architected to use the second option (although in some cases the first option may be faster, especially for small matrices).
 
+The downside here is that launching 4 kernels / gemm is slower than launching 1 kernel / gemm for a few reasons:
+
+1. There is some overhead in the OpenCL runtime for each kernel launched.
+2. The GPU's ability to execute the 4 kernels concurrently may be be as efficient as executing 1 kernel.
+3. The 3 edge kernels are of necessity slower than the main tile kernel, since they have branches.
 
 ### 6. Highest Percentage of GPU Instructions are MADDs
 
