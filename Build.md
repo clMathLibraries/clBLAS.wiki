@@ -6,7 +6,7 @@ clBLAS is supported for Linux and Windows. MacOS is not officially supported.
 
 ### CMake Overview
 
-clBLAS does not provide Microsoft Visual Studio project files, makefiles, or any other native build infrastructure for its examples. Instead, it includes a file named CMakeLists.txt in the root directory, and  uses CMake as a 'master' build system to GENERATE native build files, such as Visual Studio projects, nmake makefiles, UNIX makefiles, or Mac xcode projects. 
+clBLAS does not provide Microsoft Visual Studio project files, makefiles, or any other native build infrastructure for its examples. Instead, it includes a file named CMakeLists.txt in the root directory, and  uses CMake as a 'master' build system to GENERATE native build files, such as Visual Studio projects, nmake makefiles, UNIX makefiles, or Mac xcode projects.
 * **NOTE**: CMake is very similar to the autoconf tool 'configure', except it is cross-platform and it integrates many features in addition to building. With CMake the native OS build files are GENERATED, so changes made to the native build files are overwritten the next time CMake runs.
 
 [CMake](http://www.cmake.org/) is freely available for download on the web; the minimum required version is 2.8.
@@ -24,9 +24,9 @@ The clBLAS library itself contains only one build dependency, but the included t
 Installing the AMD APP SDK installs all the header and binary files in the appropriate locations and also defines the AMDAPPSDKROOT environment variable. CMake requires only this information to find the OpenCL dependencies--on Windows or Linux. AMD APP SDK version 3.0 is recommended; version 2.9.1 also works.
 
 ### Boost setup
-Boost is provided in source form, and must be compiled by the user.  After extracting into the desired location, run the bootstrap script to compile the build engine, and then compile the program_options module. 
-Boost version 1.54 or later is recommended. 
-To compile boost and set up an appropriate environment variable for CMake to subsequently locate Boost during its configure step, see the following example: 
+Boost is provided in source form, and must be compiled by the user.  After extracting into the desired location, run the bootstrap script to compile the build engine, and then compile the program_options module.
+Boost version 1.54 or later is recommended.
+To compile boost and set up an appropriate environment variable for CMake to subsequently locate Boost during its configure step, see the following example:
 
 1. pushd c:\code\boost_1_54_0
 2. bootstrap.bat
@@ -73,6 +73,17 @@ The selected bin directory is descriptive of the generator used, and is convenie
 While CMake finishes configuring the projects, it prints messages in the output log visible in the bottom textbox within the GUI; this states that CMake found the OpenCL and clBLAS libraries. If not, CMake prints in RED text which libraries or header files are missing. This usually implies that the environment variables that CMake uses to find dependencies are not set up properly.  After the Configure button confirms that it can find all dependencies without error, clicking the "Generate" button generates the actual build files into the specified binaries directory.
 
 ![CMake generators](Build.img/cmake.config.dependencies.png)
+
+### Offline Kernel Compilation
+
+clBLAS first introduced Offline Kernel Compilation in version 2.6.0. This feature enables the library to pre-compile OpenCL kernels at build time rather than run time and thus improves the overall library performance. With version 2.8.0, Offline Kernel Compilation feature is both expanded and made more flexible.
+* All GEMM and DTRSM kernels can be offline compiled.
+* User can choose to offline compile a specific subset of GEMM kernels.
+* All kernels chosen to be offline compiled will be compiled for device 0.
+
+![CMake generators](Build.img/cmake.precompile.png)
+
+For example, a CMake configuration shown in above figure will generate a clBLAS project that pre-compiles SGEMM NT kernels and still compiles other kernels at runtime, with OpenCL 2.0 compiler. 
 
 ### Startup projects
 
