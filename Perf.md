@@ -370,13 +370,16 @@ For AMD's NDA customers, there is proprietary tool to set the GPU clock stable. 
 
 ### Selected Performance Graphs
 
-Below are some graphs showing clBLAS 2.6.0 (with offline compilation) performance on s9150 with 14.502 driver as well as cuBLAS 7.0 performance on K40. Note that the GPU clock was set at 900 MHz by the proprietary tool during the test.
+Below are some graphs showing clBLAS 2.8.0 performance on s9150 with 14.50.2 driver as well as cuBLAS 7.5 performance on K40. GPU clock speeds were set to max for both devices.
 
 SGEMM
 ![SGEMM_S9150_K40](Perf.img/sgemm_s9150_k40.png)
 
 DGEMM
 ![DGEMM_S9150_K40](Perf.img/dgemm_s9150_k40.png)
+
+CGEMM
+![CGEMM_S9150_K40](Perf.img/cgemm_s9150_k40.png)
 
 ZGEMM
 ![ZGEMM_S9150_K40](Perf.img/zgemm_s9150_k40.png)
