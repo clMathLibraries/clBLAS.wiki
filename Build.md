@@ -74,6 +74,10 @@ While CMake finishes configuring the projects, it prints messages in the output 
 
 ![CMake generators](Build.img/cmake.config.dependencies.png)
 
+### Debug Options
+
+Debug builds can be done by running cmake with '-DCMAKE_BUILD_TYPE=Debug', or by manually specifying build arguments with 'CFLAGS=MYCFLAGS CXXFLAGS=CFLAGS cmake -DCMAKE_BUILD_TYPE=Debug'.
+
 ### Offline Kernel Compilation
 
 clBLAS first introduced Offline Kernel Compilation in version 2.6.0. This feature enables the library to pre-compile OpenCL kernels at build time rather than run time and thus improves the overall library performance. With version 2.8.0, Offline Kernel Compilation feature is both expanded and made more flexible.
