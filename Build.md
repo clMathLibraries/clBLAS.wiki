@@ -18,7 +18,7 @@ The clBLAS library itself contains only one build dependency, but the included t
 * [Boost]( http://www.boost.org/ )
 * [GoogleTest]( https://code.google.com/p/googletest/ )
 * CPU BLAS [ACML]( http://developer.amd.com/tools-and-sdks/cpu-development/amd-core-math-library-acml/ )
-  or cBLAS
+  or [CBLAS] (www.netlib.org/blas/)
 * [Python]( https://www.python.org/ )
 
 ### OpenCL setup
@@ -32,7 +32,7 @@ To compile boost and set up an appropriate environment variable for CMake to sub
 1. pushd c:\BOOST_DIR\boost_1_54_0
 2. bootstrap.bat
 3. b2 -j 4 --with-program_options address-model=64 toolset=msvc-10.0 link=static stage
-4. setx BOOST_ROOT c:\code\boost_1_54_0
+4. setx BOOST_ROOT c:\BOOST_DIR\boost_1_54_0
 
 For Linux, follow similar steps, except that bootstrap is a shell script--so the environment variable would be set similar to:
 
@@ -50,6 +50,12 @@ The testing tools from clBLAS use ACML as a gold version to compare against.  It
 Note: After all the dependencies have been installed and built, the environment variables must contain at least the minimum set of all the environment variables circled below in red.  CMake works exactly the same way for Linux.
 
 ![Environment variable setup screen](Build.img/clBlas.env.var.png)
+
+### CBLAS setup (recommended on Linux)
+If you choose ACML as your CPU BLAS, then you do not need to install CBLAS, vice versa. 
+Installing CBLAS is super easy on Ubuntu:
+
+* sudo apt-get install libblas-dev
 
 ## CMake clBLAS Configuration
 
