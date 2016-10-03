@@ -17,7 +17,8 @@ The clBLAS library itself contains only one build dependency, but the included t
 * [AMD APP SDK](http://developer.amd.com/tools-and-sdks/heterogeneous-computing/amd-accelerated-parallel-processing-app-sdk/)
 * [Boost]( http://www.boost.org/ )
 * [GoogleTest]( https://code.google.com/p/googletest/ )
-* [ACML]( http://developer.amd.com/tools-and-sdks/cpu-development/amd-core-math-library-acml/ )
+* CPU BLAS [ACML]( http://developer.amd.com/tools-and-sdks/cpu-development/amd-core-math-library-acml/ )
+  or cBLAS
 * [Python]( https://www.python.org/ )
 
 ### OpenCL setup
@@ -28,14 +29,14 @@ Boost is provided in source form, and must be compiled by the user.  After extra
 Boost version 1.54 or later is recommended.
 To compile boost and set up an appropriate environment variable for CMake to subsequently locate Boost during its configure step, see the following example:
 
-1. pushd c:\code\boost_1_54_0
+1. pushd c:\BOOST_DIR\boost_1_54_0
 2. bootstrap.bat
 3. b2 -j 4 --with-program_options address-model=64 toolset=msvc-10.0 link=static stage
 4. setx BOOST_ROOT c:\code\boost_1_54_0
 
 For Linux, follow similar steps, except that bootstrap is a shell script--so the environment variable would be set similar to:
 
-1.  export BOOST_ROOT=/usr/local/src/boost_1_54_0
+1.  export BOOST_ROOT=/BOOST_DIR/boost_1_54_0
 
 ### Googletest setup
 Googletest is provided in source form, and needs to be compiled by the user.  After extracting into the desired location, you can compile it with the provided native build files (which for Windows are very old)-- but Googletest also comes with its own set of cmakefiles. It is recommended to use the cmakefile to generate the Googletest binaries, especially for the modern Visual Studio versions.  These directions are the same across Windows and Linux.  
