@@ -17,8 +17,8 @@ The clBLAS library itself contains only one build dependency, but the included t
 * [AMD APP SDK](http://developer.amd.com/tools-and-sdks/heterogeneous-computing/amd-accelerated-parallel-processing-app-sdk/)
 * [Boost]( http://www.boost.org/ )
 * [GoogleTest]( https://code.google.com/p/googletest/ )
-* CPU BLAS [ACML]( http://developer.amd.com/tools-and-sdks/cpu-development/amd-core-math-library-acml/ )
-  or [CBLAS] (www.netlib.org/blas/)
+* CPU BLAS [ACML]( http://developer.amd.com/tools-and-sdks/archive/compute/amd-core-math-library-acml/acml-downloads-resources/ )
+  or [CBLAS] (http://www.netlib.org/blas/)
 * [Python]( https://www.python.org/ )
 
 ### OpenCL setup
