@@ -26,7 +26,7 @@ For Linux, follow similar steps, except that bootstrap is a shell script--so the
 ### Googletest setup
 Test relies on Googletest framework. Test is linked with CPU BLAS (ACML or CBLAS) and supposed to be run very long time.
 Users need to check "BUILD_TESTS=ON" on cmake-gui to enable it. 
-In recent versions, Googletest should automatically be downloaded on you machine and build. But if it fails, please read the following instructions.  
+In recent versions, Googletest should automatically be downloaded on you machine and build. But if it fails, please install it according to the following instructions.  
 
 Googletest is provided in source form, and needs to be compiled by the user.  After extracting into the desired location, you can compile it with the provided native build files (which for Windows are very old)-- but Googletest also comes with its own set of cmakefiles. It is recommended to use the cmakefile to generate the Googletest binaries, especially for the modern Visual Studio versions.  These directions are the same across Windows and Linux.  
 When configuring gtest, it is also recommended to change `gtest_force_shared_crt` to ON, to reduce problems associated with multiple CRTs linked into a single application.  Unfortunately, the gtest cmake files do not define an 'INSTALL' target, so it is necessary to build the gtest binaries first and then copy them in a convenient format for googletest to find, such as in the picture below.  It is also convenient to go ahead and build both 64- and 32- bit libraries with release/debug builds, such that four flavors of gtest are available for cmake to discover.  A directory layout like the following works well.
