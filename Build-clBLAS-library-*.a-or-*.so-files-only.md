@@ -18,7 +18,7 @@ clBLAS build static (\*.a) by default. If you need to build shared (\*.so) ones,
 
 ## Build dependencies
 
-The clBLAS library itself contains only two build dependencies.  CMake makes it easy to manage dependencies, but they must be compiled beforehand, with the proper environment variables declared to point to them.  The build dependencies include:
+The clBLAS library itself contains only two build dependencies. 
 * [AMD APP SDK](http://developer.amd.com/tools-and-sdks/heterogeneous-computing/amd-accelerated-parallel-processing-app-sdk/)
 
 * [Python]( https://www.python.org/ )
