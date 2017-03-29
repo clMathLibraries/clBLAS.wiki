@@ -11,6 +11,9 @@ clBLAS does not provide Microsoft Visual Studio project files, makefiles, or any
 
 [CMake](http://www.cmake.org/) is freely available for download on the web; the minimum required version is 2.8.
 
+clBLAS can build static (*.a by default) and shared libaries. If you need to build shared (*.so) ones, simply check 
+"BUILD_SHARED_LIBS" on cmake-gui.
+
 ## Build dependencies
 
 The clBLAS library itself contains only two build dependencies.  CMake makes it easy to manage dependencies, but they must be compiled beforehand, with the proper environment variables declared to point to them.  The build dependencies include:
