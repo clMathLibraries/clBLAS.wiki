@@ -24,7 +24,7 @@ For Linux, follow similar steps, except that bootstrap is a shell script--so the
 1.  export BOOST_ROOT=/BOOST_DIR/boost_1_54_0
 
 ### Googletest setup
-Test relies on Googletest framework. Test is linked with CPU BLAS and supposed to be run very long time.
+Test relies on Googletest framework. Test is linked with CPU BLAS (ACML or CBLAS) and supposed to be run very long time.
 Users need to check "BUILD_TESTS=ON" on cmake-gui to enable it. 
 
 Googletest is provided in source form, and needs to be compiled by the user.  After extracting into the desired location, you can compile it with the provided native build files (which for Windows are very old)-- but Googletest also comes with its own set of cmakefiles. It is recommended to use the cmakefile to generate the Googletest binaries, especially for the modern Visual Studio versions.  These directions are the same across Windows and Linux.  
