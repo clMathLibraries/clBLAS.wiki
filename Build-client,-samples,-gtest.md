@@ -1,18 +1,5 @@
 ## Notice : Before reading this article, please read wiki page Build clBLAS library (*.a or *so) first on the right side. Before your proceed, I assume you have already obtained *.a or *.so successfully. If you only care about *.a or *.so files, you do not need to read this article. On cmake-gui or ccmake command, it provides building options to let you turn them OFF or ON (if you want).
 
-## Using CMake build infrastructure
-
-### Operating Systems
-
-clBLAS is supported for Linux and Windows. MacOS is not officially supported.
-
-### CMake Overview
-
-clBLAS does not provide Microsoft Visual Studio project files, makefiles, or any other native build infrastructure for its examples. Instead, it includes a file named CMakeLists.txt in the root directory, and  uses CMake as a 'master' build system to GENERATE native build files, such as Visual Studio projects, nmake makefiles, UNIX makefiles, or Mac xcode projects.
-* **NOTE**: CMake is very similar to the autoconf tool 'configure', except it is cross-platform and it integrates many features in addition to building. With CMake the native OS build files are GENERATED, so changes made to the native build files are overwritten the next time CMake runs.
-
-[CMake](http://www.cmake.org/) is freely available for download on the web; the minimum required version is 2.8.
-
 ## Build dependencies
 
 The included test and benchmark programs require several others.  CMake makes it easy to manage dependencies, but they must be compiled beforehand, with the proper environment variables declared to point to them.  The build dependencies include:
