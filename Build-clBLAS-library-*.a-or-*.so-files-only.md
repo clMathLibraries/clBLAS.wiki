@@ -13,8 +13,8 @@ clBLAS does not provide Microsoft Visual Studio project files, makefiles, or any
 
 ## Build static or shared library.
 
-clBLAS can build static (*.a by default) and shared libaries. If you need to build shared (*.so) ones, simply check 
-"BUILD_SHARED_LIBS" on cmake-gui.
+clBLAS build static (\*.a) by default. If you need to build shared (\*.so) ones, simply check 
+"BUILD_SHARED_LIBS" on cmake-gui. Otherwise leave it unchecked. 
 
 ## Build dependencies
 
