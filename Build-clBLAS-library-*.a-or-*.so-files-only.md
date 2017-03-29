@@ -16,7 +16,9 @@ clBLAS does not provide Microsoft Visual Studio project files, makefiles, or any
 clBLAS build static (\*.a) by default. If you need to build shared (\*.so) ones, simply check 
 "BUILD_SHARED_LIBS" on cmake-gui. Otherwise leave it unchecked. 
 
-* Assume you build clBLAS in folder "YOU_BUILD_DIR". The build library and headers should be installed in "YOUR_BUILD_DIR/package/lib64" and "YOUR_BUILD_DIR/package/include", respectively. If not, explore YOUR_BUILD_DIR. 
+* Assume you build clBLAS in folder "YOU_BUILD_DIR".  On Windows, the build library and headers should be installed in "YOUR_BUILD_DIR/package/lib64" and "YOUR_BUILD_DIR/package/include", respectively. 
+On Linux, they will be installed in "YOUR_BUILD_DIR/library". If not, explore YOUR_BUILD_DIR. 
+
 
 ## Build dependencies
 
