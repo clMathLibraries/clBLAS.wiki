@@ -1,4 +1,4 @@
-## Notice : Before reading this article, please read wiki page Build clBLAS library (*.a or *so) first on the right side. Before your proceed, I assume you have already build clBLAS library successfully. If you only care about *.a or *.so files. You do not need to read this article.
+## Notice : Before reading this article, please read wiki page Build clBLAS library (*.a or *so) first on the right side. Before your proceed, I assume you have already obtained *.a or *.so successfully. If you only care about *.a or *.so files, you do not need to read this article. On cmake-gui or ccmake command, it provides building options to let you turn them OFF or ON (if you want).
 
 ## Using CMake build infrastructure
 
