@@ -13,7 +13,7 @@ clBLAS does not provide Microsoft Visual Studio project files, makefiles, or any
 
 ## Build dependencies
 
-The clBLAS library itself contains only one build dependency, but the included test and benchmark programs require several others.  CMake makes it easy to manage dependencies, but they must be compiled beforehand, with the proper environment variables declared to point to them.  The build dependencies include:
+The clBLAS library itself contains only two build dependencies.  CMake makes it easy to manage dependencies, but they must be compiled beforehand, with the proper environment variables declared to point to them.  The build dependencies include:
 * [AMD APP SDK](http://developer.amd.com/tools-and-sdks/heterogeneous-computing/amd-accelerated-parallel-processing-app-sdk/)
 
 * [Python]( https://www.python.org/ )
@@ -21,19 +21,7 @@ The clBLAS library itself contains only one build dependency, but the included t
 ### OpenCL setup
 Installing the AMD APP SDK installs all the header and binary files in the appropriate locations and also defines the AMDAPPSDKROOT environment variable. CMake requires only this information to find the OpenCL dependencies--on Windows or Linux. AMD APP SDK version 3.0 is recommended; version 2.9.1 also works.
 
-
-### ACML setup
-The testing tools from clBLAS use ACML as a gold version to compare against.  It is recommended to download the ifort compiled version of ACML, run its installer, and pick a suitable location to extract it to.  Once installed, create an environment variable named ACML_ROOT (note the picture incorrectly says ACMLROOT) that points to the the flavor of ACML that you would like to use, such as c:\code\acml5.3.1\ifort64 or /opt/acml5.3.1/ifort64 on Linux.  CMake then locates the appropriate ACML dependencies and compiles clBLAS.  On Linux, set the `LD_LIBRARY_PATH` environment variable to /opt/acml5.3.1/ifort64/lib to locate the ACML .so files at runtime.
-
-Note: After all the dependencies have been installed and built, the environment variables must contain at least the minimum set of all the environment variables circled below in red.  CMake works exactly the same way for Linux.
-
 ![Environment variable setup screen](Build.img/clBlas.env.var.png)
-
-### CBLAS setup (recommended on Linux)
-If you choose ACML as your CPU BLAS, then you do not need to install CBLAS, vice versa. 
-Installing CBLAS is super easy on Ubuntu:
-
-* sudo apt-get install libblas-dev
 
 ## CMake clBLAS Configuration
 
