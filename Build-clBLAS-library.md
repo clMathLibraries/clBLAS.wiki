@@ -13,10 +13,12 @@ clBLAS does not provide Microsoft Visual Studio project files, makefiles, or any
 
 ## Build dependencies
 
-The clBLAS library itself ((which is *.a or *.so files) contains only two build dependencies.  CMake makes it easy to manage dependencies, but they must be compiled beforehand, with the proper environment variables declared to point to them.  The build dependencies include:
-
+The clBLAS library itself contains only one build dependency, but the included test and benchmark programs require several others.  CMake makes it easy to manage dependencies, but they must be compiled beforehand, with the proper environment variables declared to point to them.  The build dependencies include:
 * [AMD APP SDK](http://developer.amd.com/tools-and-sdks/heterogeneous-computing/amd-accelerated-parallel-processing-app-sdk/)
-
+* [Boost]( http://www.boost.org/ )
+* [GoogleTest]( https://code.google.com/p/googletest/ )
+* CPU BLAS [ACML]( http://developer.amd.com/tools-and-sdks/archive/compute/amd-core-math-library-acml/acml-downloads-resources/ )
+  or [CBLAS] (http://www.netlib.org/blas/)
 * [Python]( https://www.python.org/ )
 
 ### OpenCL setup
