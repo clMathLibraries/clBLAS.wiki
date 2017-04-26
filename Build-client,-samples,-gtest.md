@@ -16,10 +16,10 @@ To compile boost and set up an appropriate environment variable for CMake to sub
 
 1. pushd c:\BOOST_DIR\boost_1_54_0
 2. bootstrap.bat
-3. b2 -j 4 --with-program_options address-model=64 toolset=msvc-10.0 link=static stage
-4. setx BOOST_ROOT c:\BOOST_DIR\boost_1_54_0
+3. b2 -j 4 --with-program_options address-model=64 toolset=msvc-10.0 link=static stage install --prefix=c:\MY_INSTALL_DIR
+4. setx BOOST_ROOT c:\MY_INSTALL_DIR
 
-For Linux, follow similar steps, except that bootstrap is a shell script--so the environment variable would be set similar to:
+For Linux, by default, it is installed in /user/local. Follow similar steps,  except that bootstrap is a shell script--so the environment variable would be set similar to:
 
 1.  export BOOST_ROOT=/BOOST_DIR/boost_1_54_0
 
