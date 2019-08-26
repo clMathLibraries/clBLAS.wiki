@@ -4,7 +4,7 @@ First, enter the project folder and create build dir. Later, build this.
 
     cd clBLAS
 
-    cd src & mkdir build & cd build
+    cd src && mkdir build && cd build
 
     cmake ..
 
